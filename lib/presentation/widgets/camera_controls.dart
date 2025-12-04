@@ -13,6 +13,9 @@ class CameraControls extends StatelessWidget {
     required this.onSliderToggled,
     required this.onCameraFlipped,
     required this.isLandscape,
+    required this.isMuted,
+    required this.onVolume,
+    required this.onViewhijaiyah,
   });
 
   final double currentZoomLevel;
@@ -22,56 +25,75 @@ class CameraControls extends StatelessWidget {
   final ValueChanged<SliderType> onSliderToggled;
   final VoidCallback onCameraFlipped;
   final bool isLandscape;
+  final bool isMuted;
+  final VoidCallback onVolume;
+  final VoidCallback onViewhijaiyah;
 
   @override
   Widget build(BuildContext context) {
     return Stack(
       children: [
-        Positioned(
-          bottom: isLandscape ? 16 : 32,
-          right: isLandscape ? 8 : 16,
-          child: Column(
-            children: [
-              if (!isFrontCamera)
-                ControlButton(
-                  content: '${currentZoomLevel.toStringAsFixed(1)}x',
-                  onPressed: () => onZoomChanged(
-                    currentZoomLevel < 0.75
-                        ? 1.0
-                        : currentZoomLevel < 2.0
-                        ? 3.0
-                        : 0.5,
+        Positioned.fill(
+          child: Align(
+            alignment: Alignment.centerRight,
+            child: Padding(
+              padding: EdgeInsets.only(right: isLandscape ? 8 : 16),
+              child: Column(
+                mainAxisSize: MainAxisSize.min, // biar pas di tengah
+                children: [
+                  if (!isFrontCamera)
+                    ControlButton(
+                      content: '${currentZoomLevel.toStringAsFixed(1)}x',
+                      onPressed: () => onZoomChanged(
+                        currentZoomLevel < 0.75
+                            ? 1.0
+                            : currentZoomLevel < 2.0
+                            ? 3.0
+                            : 0.5,
+                      ),
+                    ),
+                  SizedBox(height: isLandscape ? 8 : 12),
+                  ControlButton(
+                    content: Icons.layers,
+                    onPressed: () => onSliderToggled(SliderType.numItems),
                   ),
-                ),
-              SizedBox(height: isLandscape ? 8 : 12),
-              ControlButton(
-                content: Icons.layers,
-                onPressed: () => onSliderToggled(SliderType.numItems),
+                  SizedBox(height: isLandscape ? 8 : 12),
+                  ControlButton(
+                    content: Icons.adjust,
+                    onPressed: () => onSliderToggled(SliderType.confidence),
+                  ),
+                  SizedBox(height: isLandscape ? 8 : 12),
+                  ControlButton(
+                    content: Icons.copy,
+                    onPressed: () => onSliderToggled(SliderType.iou),
+                  ),
+                  SizedBox(height: isLandscape ? 8 : 12),
+                  ControlButton(
+                    content: isMuted ? Icons.volume_off : Icons.volume_up,
+                    onPressed: onVolume,
+                  ),
+                  SizedBox(height: isLandscape ? 8 : 12),
+                  ControlButton(
+                    content: Icons.view_agenda,
+                    onPressed: onViewhijaiyah,
+                  ),
+                ],
               ),
-              SizedBox(height: isLandscape ? 8 : 12),
-              ControlButton(
-                content: Icons.adjust,
-                onPressed: () => onSliderToggled(SliderType.confidence),
-              ),
-              SizedBox(height: isLandscape ? 8 : 12),
-              ControlButton(
-                content: Icons.copy,
-                onPressed: () => onSliderToggled(SliderType.iou),
-              ),
-              SizedBox(height: isLandscape ? 16 : 40),
-            ],
+            ),
           ),
         ),
 
         Positioned(
-          bottom: MediaQuery.of(context).padding.top + (isLandscape ? 32 : 16),
-          left: isLandscape ? 32 : 16,
-          child: CircleAvatar(
-            radius: isLandscape ? 20 : 24,
-            backgroundColor: Colors.black.withValues(alpha: 0.5),
-            child: IconButton(
-              icon: const Icon(Icons.flip_camera_ios, color: Colors.white),
-              onPressed: onCameraFlipped,
+          top: isLandscape ? 32 : 16,
+          right: isLandscape ? 32 : 16,
+          child: SafeArea(
+            child: CircleAvatar(
+              radius: isLandscape ? 20 : 24,
+              backgroundColor: Colors.black.withValues(alpha: 0.5),
+              child: IconButton(
+                icon: const Icon(Icons.flip_camera_ios, color: Colors.white),
+                onPressed: onCameraFlipped,
+              ),
             ),
           ),
         ),

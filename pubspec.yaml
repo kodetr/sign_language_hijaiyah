@@ -17,6 +17,7 @@ dependencies:
   http: ^1.0.0
   ultralytics_yolo:
     path: libyolo
+  solid_bottom_sheet: ^0.1.13
 
 dev_dependencies:
   flutter_test:

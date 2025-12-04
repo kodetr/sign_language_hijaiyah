@@ -36,3 +36,23 @@ class DetectionStatsDisplay extends StatelessWidget {
     );
   }
 }
+
+class ControlButton extends StatelessWidget {
+  final IconData content;
+  final VoidCallback onPressed;
+
+  const ControlButton({
+    super.key,
+    required this.content,
+    required this.onPressed,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return IconButton(
+      icon: Icon(content),
+      onPressed: onPressed,
+    );
+  }
+}
+

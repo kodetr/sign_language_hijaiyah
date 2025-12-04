@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:solid_bottom_sheet/solid_bottom_sheet.dart';
 import '../controllers/camera_inference_controller.dart';
 import '../widgets/camera_inference_content.dart';
 import '../widgets/camera_inference_overlay.dart';
@@ -23,6 +24,7 @@ class CameraInferenceScreen extends StatefulWidget {
 
 class _CameraInferenceScreenState extends State<CameraInferenceScreen> {
   late final CameraInferenceController _controller;
+  bool isMuted = true;
 
   @override
   void initState() {
@@ -47,6 +49,25 @@ class _CameraInferenceScreenState extends State<CameraInferenceScreen> {
         MediaQuery.of(context).orientation == Orientation.landscape;
 
     return Scaffold(
+      bottomSheet:SolidBottomSheet(
+        headerBar: Container(
+          color: Theme.of(context).primaryColor,
+          height: 50,
+          child: Center(
+            child: Text("Swipe me!"),
+          ),
+        ),
+        body: Container(
+          color: Colors.white,
+          height: 30,
+          child: Center(
+            child: Text(
+              "Hello! I'm a bottom sheet :D",
+              // style: Theme.of(context).textTheme.display1,
+            ),
+          ),
+        ),
+      ),
       body: ListenableBuilder(
         listenable: _controller,
         builder: (context, child) {
@@ -69,6 +90,21 @@ class _CameraInferenceScreenState extends State<CameraInferenceScreen> {
                 onSliderToggled: _controller.toggleSlider,
                 onCameraFlipped: _controller.flipCamera,
                 isLandscape: isLandscape,
+                isMuted: isMuted,
+                onVolume: () {
+                  setState(() => isMuted = !isMuted);
+
+                  if (isMuted) {
+                    // muteAudio();
+                    print("suara");
+                  } else {
+                    // unmuteAudio();
+                    print("tidak ada suara");
+                  }
+                },
+                onViewhijaiyah: () {
+                 
+                },
               ),
               ThresholdSlider(
                 activeSlider: _controller.activeSlider,

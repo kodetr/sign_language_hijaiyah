@@ -2,10 +2,8 @@ import 'package:flutter/material.dart';
 import '../../models/models.dart';
 import '../controllers/camera_inference_controller.dart';
 import 'detection_stats_display.dart';
-import 'model_selector.dart';
 import 'threshold_pill.dart';
 
-/// Top overlay widget containing model selector, stats, and threshold pills
 class CameraInferenceOverlay extends StatelessWidget {
   const CameraInferenceOverlay({
     super.key,
