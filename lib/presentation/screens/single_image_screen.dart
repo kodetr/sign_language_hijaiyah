@@ -1,5 +1,3 @@
-// Ultralytics 🚀 AGPL-3.0 License - https://ultralytics.com/license
-
 import 'dart:io';
 import 'dart:typed_data';
 import 'package:flutter/material.dart';
@@ -42,7 +40,6 @@ class _SingleImageScreenState extends State<SingleImageScreen> {
 
   /// Initializes the YOLO model for inference
   Future<void> _initializeYOLO() async {
-    // _modelPath = "assets/models/sign_language_hijaiyah.tflite";
     _modelPath = await _modelManager.getModelPath(ModelType.detect);
     if (_modelPath == null) return;
     _yolo = YOLO(modelPath: _modelPath!, task: YOLOTask.detect);
@@ -99,7 +96,7 @@ class _SingleImageScreenState extends State<SingleImageScreen> {
           const SizedBox(height: 20),
           ElevatedButton(
             onPressed: _pickAndPredict,
-            child: const Text('Pick Image & Run Inference'),
+            child: const Text('Pilih Gambar dan Jalankan Inferensi'),
           ),
           const SizedBox(height: 10),
           if (!_isModelReady)
@@ -112,7 +109,7 @@ class _SingleImageScreenState extends State<SingleImageScreen> {
                   const SizedBox(width: 10),
                   Text(
                     Platform.isIOS
-                        ? "Preparing local model..."
+                        ? "Mempersiapkan model lokal..."
                         : "Model loading...",
                   ),
                 ],
@@ -129,7 +126,7 @@ class _SingleImageScreenState extends State<SingleImageScreen> {
                       child: Image.memory(_annotatedImage ?? _imageBytes!),
                     ),
                   const SizedBox(height: 10),
-                  const Text('Detections:'),
+                  const Text('Deteksi:'),
                   Text(_detections.toString()),
                 ],
               ),

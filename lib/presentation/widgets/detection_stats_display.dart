@@ -1,8 +1,5 @@
-// Ultralytics 🚀 AGPL-3.0 License - https://ultralytics.com/license
-
 import 'package:flutter/material.dart';
 
-/// A widget that displays detection statistics (count and FPS)
 class DetectionStatsDisplay extends StatelessWidget {
   const DetectionStatsDisplay({
     super.key,
@@ -20,7 +17,7 @@ class DetectionStatsDisplay extends StatelessWidget {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Text(
-            'DETECTIONS: $detectionCount',
+            'DETEKSI: $detectionCount',
             style: const TextStyle(
               color: Colors.white,
               fontWeight: FontWeight.w600,

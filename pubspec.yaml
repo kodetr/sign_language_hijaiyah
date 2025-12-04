@@ -32,7 +32,6 @@ flutter:
   assets:
     - assets/
     - assets/models/
-    - assets/logo.png
     - assets/applogo.png
 
 flutter_launcher_icons:

@@ -1,8 +1,5 @@
-// Ultralytics 🚀 AGPL-3.0 License - https://ultralytics.com/license
-
 import 'package:flutter/material.dart';
 
-/// A pill-shaped container for displaying threshold values
 class ThresholdPill extends StatelessWidget {
   const ThresholdPill({super.key, required this.label});
 

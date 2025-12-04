@@ -1,5 +1,3 @@
-// Ultralytics 🚀 AGPL-3.0 License - https://ultralytics.com/license
-
 import 'package:flutter/material.dart';
 import '../../models/models.dart';
 import 'control_button.dart';
@@ -57,7 +55,7 @@ class CameraControls extends StatelessWidget {
               ),
               SizedBox(height: isLandscape ? 8 : 12),
               ControlButton(
-                content: 'assets/iou.png',
+                content: Icons.copy,
                 onPressed: () => onSliderToggled(SliderType.iou),
               ),
               SizedBox(height: isLandscape ? 16 : 40),

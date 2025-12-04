@@ -1,5 +1,3 @@
-// Ultralytics 🚀 AGPL-3.0 License - https://ultralytics.com/license
-
 import 'package:flutter/material.dart';
 import 'package:ultralytics_yolo/models/yolo_result.dart';
 import 'package:ultralytics_yolo/widgets/yolo_controller.dart';
@@ -17,9 +15,9 @@ class CameraInferenceController extends ChangeNotifier {
   DateTime _lastFpsUpdate = DateTime.now();
 
   // Threshold state
-  double _confidenceThreshold = 0.5;
+  double _confidenceThreshold = 0.20;
   double _iouThreshold = 0.45;
-  int _numItemsThreshold = 30;
+  int _numItemsThreshold = 10;
   SliderType _activeSlider = SliderType.none;
 
   // Model state

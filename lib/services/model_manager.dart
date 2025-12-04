@@ -1,13 +1,11 @@
-// Ultralytics 🚀 AGPL-3.0 License - https://ultralytics.com/license
-
 import 'dart:io';
 import 'package:archive/archive.dart';
 import 'package:flutter/services.dart';
-import 'package:http/http.dart' as http;
 import 'package:path_provider/path_provider.dart';
 import 'package:ultralytics_yolo/utils/map_converter.dart';
 import 'package:ultralytics_yolo/config/channel_config.dart';
 import '../models/models.dart';
+import 'package:flutter/foundation.dart';
 
 /// Manages YOLO model loading, downloading, and caching.
 ///
@@ -18,10 +16,9 @@ import '../models/models.dart';
 /// - Platform-specific model path management
 class ModelManager {
   /// Base URL for downloading model files from GitHub releases
-  // static const String _modelDownloadBaseUrl =
-  //     'https://github.com/ultralytics/yolo-flutter-app/releases/download/v0.0.0';
 
-  static const String _modelDownloadBaseUrl ='assets/models/sign_language_hijaiyah.tflite';
+  static const String _modelDownloadBaseUrl =
+      'https://github.com/kodetr/sign_language_hijaiyah/releases/download/v1.2/yolo11n.tflite?download=1';
 
   static final MethodChannel _channel =
       ChannelConfig.createSingleImageChannel();
@@ -120,7 +117,7 @@ class ModelManager {
     if (await modelFile.exists()) return modelFile.path;
 
     // Download if not found
-    _updateStatus('Downloading ${modelType.modelName} model...');
+    _updateStatus('Download model...');
     final bytes = await _downloadFile('$_modelDownloadBaseUrl/$bundledName');
     if (bytes != null && bytes.isNotEmpty) {
       await modelFile.writeAsBytes(bytes);
@@ -129,28 +126,40 @@ class ModelManager {
     return null;
   }
 
-  /// Helper method to download file with progress tracking
-  Future<List<int>?> _downloadFile(String url) async {
-    try {
-      final client = http.Client();
-      final request = await client.send(http.Request('GET', Uri.parse(url)));
-      final contentLength = request.contentLength ?? 0;
-      final bytes = <int>[];
-      int downloadedBytes = 0;
+  Future<Uint8List?> _downloadFile(String url) async {
+  try {
+    final client = HttpClient();
+    final request = await client.getUrl(
+      Uri.parse('$url?download=1'),
+    );
 
-      await for (final chunk in request.stream) {
-        bytes.addAll(chunk);
-        downloadedBytes += chunk.length;
-        if (contentLength > 0) {
-          onDownloadProgress?.call(downloadedBytes / contentLength);
-        }
-      }
-      client.close();
-      return bytes;
-    } catch (_) {
+    final response = await request.close();
+
+    if (response.statusCode != 200) {
+      _updateStatus('Download failed: ${response.statusCode}');
       return null;
     }
+
+    final contentLength = response.contentLength;
+    int received = 0;
+
+    final bytes = await consolidateHttpClientResponseBytes(
+      response,
+      onBytesReceived: (count, total) {
+        received = count;
+        if (total != null && total > 0) {
+          onDownloadProgress?.call(count / total);
+        }
+      },
+    );
+
+    _updateStatus('Downloaded ${bytes.length} bytes');
+    return bytes;
+  } catch (e) {
+    _updateStatus('Download error: $e');
+    return null;
   }
+}
 
   /// Helper method to extract zip file
   Future<String?> _extractZip(

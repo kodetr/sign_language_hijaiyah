@@ -1,5 +1,3 @@
-// Ultralytics 🚀 AGPL-3.0 License - https://ultralytics.com/license
-
 import 'package:flutter/material.dart';
 import '../controllers/camera_inference_controller.dart';
 
@@ -22,17 +20,17 @@ class CameraLogoOverlay extends StatelessWidget {
 
     return Positioned.fill(
       child: IgnorePointer(
-        child: Align(
-          alignment: Alignment.center,
-          child: FractionallySizedBox(
-            widthFactor: isLandscape ? 0.3 : 0.5,
-            heightFactor: isLandscape ? 0.3 : 0.5,
-            child: Image.asset(
-              'assets/logo.png',
-              color: Colors.white.withValues(alpha: 0.4),
-            ),
-          ),
-        ),
+      //   child: Align(
+      //     alignment: Alignment.center,
+      //     child: FractionallySizedBox(
+      //       widthFactor: isLandscape ? 0.3 : 0.5,
+      //       heightFactor: isLandscape ? 0.3 : 0.5,
+            // child: Image.asset(
+            //   'assets/logo.png',
+            //   color: Colors.white.withValues(alpha: 0.4),
+            // ),
+    //       ),
+    //     ),
       ),
     );
   }

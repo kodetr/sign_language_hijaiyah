@@ -1,5 +1,3 @@
-// Ultralytics 🚀 AGPL-3.0 License - https://ultralytics.com/license
-
 import 'package:flutter/material.dart';
 
 /// A loading overlay widget that displays model loading progress
@@ -21,12 +19,12 @@ class ModelLoadingOverlay extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Image.asset(
-              'assets/logo.png',
-              width: 120,
-              height: 120,
-              color: Colors.white.withValues(alpha: 0.8),
-            ),
+            // Image.asset(
+            //   'assets/logo.png',
+            //   width: 120,
+            //   height: 120,
+            //   color: Colors.white.withValues(alpha: 0.8),
+            // ),
             const SizedBox(height: 32),
             Text(
               loadingMessage,
