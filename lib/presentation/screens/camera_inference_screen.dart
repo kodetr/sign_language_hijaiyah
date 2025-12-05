@@ -26,6 +26,8 @@ class _CameraInferenceScreenState extends State<CameraInferenceScreen> {
   late final CameraInferenceController _controller;
   bool isMuted = true;
 
+  String? detectedLabel;
+
   @override
   void initState() {
     super.initState();
@@ -35,6 +37,12 @@ class _CameraInferenceScreenState extends State<CameraInferenceScreen> {
         _showError('Model Loading Error', error.toString());
       }
     });
+
+    // hasil disini, detectedLabel belum panggil
+  }
+
+  String getHijaiyahImage(String label) {
+    return "assets/hijaiyah/$label.png";
   }
 
   @override
@@ -49,21 +57,36 @@ class _CameraInferenceScreenState extends State<CameraInferenceScreen> {
         MediaQuery.of(context).orientation == Orientation.landscape;
 
     return Scaffold(
-      bottomSheet:SolidBottomSheet(
+      bottomSheet: SolidBottomSheet(
         headerBar: Container(
-          color: Theme.of(context).primaryColor,
+          // color: Theme.of(context).secondaryHeaderColor,
+          color: const Color.fromARGB(255, 30, 52, 32),
           height: 50,
           child: Center(
-            child: Text("Swipe me!"),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(Icons.upload, color: Colors.white),
+                Text(
+                  "Tarik ke Atas",
+                  style: TextStyle(
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                  ),
+                ),
+                Icon(Icons.upload, color: Colors.white),
+              ],
+            ),
           ),
         ),
         body: Container(
           color: Colors.white,
           height: 30,
           child: Center(
-            child: Text(
-              "Hello! I'm a bottom sheet :D",
-              // style: Theme.of(context).textTheme.display1,
+            child: Image.asset(
+              // getHijaiyahImage(detectedLabel ?? "default"),
+              getHijaiyahImage("Ain"),
+              cacheWidth: 350,
             ),
           ),
         ),
@@ -102,9 +125,7 @@ class _CameraInferenceScreenState extends State<CameraInferenceScreen> {
                     print("tidak ada suara");
                   }
                 },
-                onViewhijaiyah: () {
-                 
-                },
+                onViewhijaiyah: () {},
               ),
               ThresholdSlider(
                 activeSlider: _controller.activeSlider,

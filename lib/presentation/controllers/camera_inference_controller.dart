@@ -250,18 +250,18 @@ class CameraInferenceController extends ChangeNotifier {
       notifyListeners();
 
       if (modelPath == null) {
-        throw Exception('Failed to load ${_selectedModel.modelName} model');
+        throw Exception('Gagal dimuat ${_selectedModel.modelName} model');
       }
     } catch (e) {
       if (_isDisposed) return;
 
       final error = YOLOErrorHandler.handleError(
         e,
-        'Failed to load model ${_selectedModel.modelName} for task ${_selectedModel.task.name}',
+        'Gagal memuat model ${_selectedModel.modelName} untuk tugas ${_selectedModel.task.name}',
       );
 
       _isModelLoading = false;
-      _loadingMessage = 'Failed to load model: ${error.message}';
+      _loadingMessage = 'Gagal memuat model: ${error.message}';
       _downloadProgress = 0.0;
       notifyListeners();
       rethrow;

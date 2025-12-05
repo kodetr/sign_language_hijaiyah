@@ -18,7 +18,7 @@ class ModelManager {
   /// Base URL for downloading model files from GitHub releases
 
   static const String _modelDownloadBaseUrl =
-      'https://github.com/kodetr/sign_language_hijaiyah/releases/download/v1.2/yolo11n.tflite?download=1';
+      'https://github.com/kodetr/sign_language_hijaiyah/releases/download/v1.2/sign_language_hijaiyah.tflite?download=1';
 
   static final MethodChannel _channel =
       ChannelConfig.createSingleImageChannel();

@@ -41,6 +41,10 @@ class CameraControls extends StatelessWidget {
               child: Column(
                 mainAxisSize: MainAxisSize.min, // biar pas di tengah
                 children: [
+                  ControlButton(
+                    content: Icons.flip_camera_ios,
+                    onPressed: onCameraFlipped,
+                  ),
                   if (!isFrontCamera)
                     ControlButton(
                       content: '${currentZoomLevel.toStringAsFixed(1)}x',
@@ -83,20 +87,20 @@ class CameraControls extends StatelessWidget {
           ),
         ),
 
-        Positioned(
-          top: isLandscape ? 32 : 16,
-          right: isLandscape ? 32 : 16,
-          child: SafeArea(
-            child: CircleAvatar(
-              radius: isLandscape ? 20 : 24,
-              backgroundColor: Colors.black.withValues(alpha: 0.5),
-              child: IconButton(
-                icon: const Icon(Icons.flip_camera_ios, color: Colors.white),
-                onPressed: onCameraFlipped,
-              ),
-            ),
-          ),
-        ),
+        // Positioned(
+        //   top: isLandscape ? 32 : 16,
+        //   right: isLandscape ? 32 : 16,
+        //   child: SafeArea(
+        //     child: CircleAvatar(
+        //       radius: isLandscape ? 20 : 24,
+        //       backgroundColor: Colors.black.withValues(alpha: 0.5),
+        //       child: IconButton(
+        //         icon: const Icon(Icons.flip_camera_ios, color: Colors.white),
+        //         onPressed: onCameraFlipped,
+        //       ),
+        //     ),
+        //   ),
+        // ),
       ],
     );
   }
