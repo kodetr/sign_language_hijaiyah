@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 
-/// A loading overlay widget that displays model loading progress
 class ModelLoadingOverlay extends StatelessWidget {
   const ModelLoadingOverlay({
     super.key,

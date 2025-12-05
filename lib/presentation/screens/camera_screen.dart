@@ -7,22 +7,14 @@ import '../widgets/camera_logo_overlay.dart';
 import '../widgets/camera_controls.dart';
 import '../widgets/threshold_slider.dart';
 
-/// A screen that demonstrates real-time YOLO inference using the device camera.
-///
-/// This screen provides:
-/// - Live camera feed with YOLO object detection
-/// - Model selection (detect, segment, classify, pose, obb)
-/// - Adjustable thresholds (confidence, IoU, max detections)
-/// - Camera controls (flip, zoom)
-/// - Performance metrics (FPS)
-class CameraInferenceScreen extends StatefulWidget {
-  const CameraInferenceScreen({super.key});
+class CameraScreen extends StatefulWidget {
+  const CameraScreen({super.key});
 
   @override
-  State<CameraInferenceScreen> createState() => _CameraInferenceScreenState();
+  State<CameraScreen> createState() => _CameraScreenState();
 }
 
-class _CameraInferenceScreenState extends State<CameraInferenceScreen> {
+class _CameraScreenState extends State<CameraScreen> {
   late final CameraInferenceController _controller;
   bool isMuted = true;
 
@@ -72,8 +64,7 @@ class _CameraInferenceScreenState extends State<CameraInferenceScreen> {
     return Scaffold(
       bottomSheet: SolidBottomSheet(
         headerBar: Container(
-          // color: Theme.of(context).secondaryHeaderColor,
-          color: const Color.fromARGB(255, 30, 52, 32),
+          color: const Color(0xFF1976D2),
           height: 50,
           child: Center(
             child: Row(
@@ -115,10 +106,10 @@ class _CameraInferenceScreenState extends State<CameraInferenceScreen> {
                 controller: _controller,
                 isLandscape: isLandscape,
               ),
-              CameraLogoOverlay(
-                controller: _controller,
-                isLandscape: isLandscape,
-              ),
+              // CameraLogoOverlay(
+              //   controller: _controller,
+              //   isLandscape: isLandscape,
+              // ),
               CameraControls(
                 currentZoomLevel: _controller.currentZoomLevel,
                 isFrontCamera: _controller.isFrontCamera,

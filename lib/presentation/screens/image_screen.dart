@@ -8,20 +8,14 @@ import 'package:ultralytics_yolo/utils/error_handler.dart';
 import '../../services/model_manager.dart';
 import '../../models/models.dart';
 
-/// A screen that demonstrates YOLO inference on a single image.
-///
-/// This screen allows users to:
-/// - Pick an image from the gallery
-/// - Run YOLO inference on the selected image
-/// - View detection results and annotated image
-class SingleImageScreen extends StatefulWidget {
-  const SingleImageScreen({super.key});
+class ImageScreen extends StatefulWidget {
+  const ImageScreen({super.key});
 
   @override
-  State<SingleImageScreen> createState() => _SingleImageScreenState();
+  State<ImageScreen> createState() => _ImageScreenState();
 }
 
-class _SingleImageScreenState extends State<SingleImageScreen> {
+class _ImageScreenState extends State<ImageScreen> {
   final _picker = ImagePicker();
   List<Map<String, dynamic>> _detections = [];
   Uint8List? _imageBytes;
