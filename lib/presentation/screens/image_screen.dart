@@ -44,7 +44,7 @@ class _ImageScreenState extends State<ImageScreen> {
       if (mounted) {
         final error = YOLOErrorHandler.handleError(
           e,
-          'Failed to load model $_modelPath for task ${YOLOTask.detect.name}',
+          'Gagal memuat model $_modelPath untuk tugas ${YOLOTask.detect.name}',
         );
         _showSnackBar('Error loading model: ${error.message}');
       }
@@ -54,7 +54,7 @@ class _ImageScreenState extends State<ImageScreen> {
   /// Picks an image from the gallery and runs inference
   Future<void> _pickAndPredict() async {
     if (!_isModelReady) {
-      return _showSnackBar('Model is loading, please wait...');
+      return _showSnackBar('Model sedang dimuat, harap tunggu...');
     }
     final file = await _picker.pickImage(source: ImageSource.gallery);
     if (file == null) return;
@@ -79,7 +79,7 @@ class _ImageScreenState extends State<ImageScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: const Text('Single Image Inference'),
+        title: const Text('Image Deteksi'),
         leading: IconButton(
           icon: const Icon(Icons.arrow_back),
           onPressed: () => Navigator.of(context).pop(),
@@ -87,11 +87,7 @@ class _ImageScreenState extends State<ImageScreen> {
       ),
       body: Column(
         children: [
-          const SizedBox(height: 20),
-          ElevatedButton(
-            onPressed: _pickAndPredict,
-            child: const Text('Pilih Gambar dan Jalankan Inferensi'),
-          ),
+    
           const SizedBox(height: 10),
           if (!_isModelReady)
             Padding(
@@ -119,6 +115,19 @@ class _ImageScreenState extends State<ImageScreen> {
                       width: double.infinity,
                       child: Image.memory(_annotatedImage ?? _imageBytes!),
                     ),
+
+                  if (_annotatedImage == null || _imageBytes == null)
+                    GestureDetector(
+                      onTap: () {
+                        _pickAndPredict();
+                      },
+                      child: SizedBox(
+                        height: 200,
+                        width: double.infinity,
+                        child: Image.asset("assets/default.png"),
+                      ),
+                    ),
+
                   const SizedBox(height: 10),
                   const Text('Deteksi:'),
                   Text(_detections.toString()),
