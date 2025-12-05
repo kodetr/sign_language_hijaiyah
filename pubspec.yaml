@@ -19,8 +19,7 @@ dependencies:
     path: libyolo
   solid_bottom_sheet: ^0.1.13
   get: ^4.6.6
-  flutter_pdfview: ^1.3.2
-
+  url_launcher: ^6.3.0
 
 dev_dependencies:
   flutter_test:
@@ -37,7 +36,6 @@ flutter:
     - assets/audio/
     - assets/models/
     - assets/logo.png
-    - assets/evaluasi.pdf
 
 flutter_launcher_icons:
   android: true

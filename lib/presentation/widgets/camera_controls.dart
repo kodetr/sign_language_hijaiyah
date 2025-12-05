@@ -77,11 +77,6 @@ class CameraControls extends StatelessWidget {
                     content: isMuted ? Icons.volume_off : Icons.volume_up,
                     onPressed: onVolume,
                   ),
-                  SizedBox(height: isLandscape ? 8 : 12),
-                  ControlButton(
-                    content: Icons.view_agenda,
-                    onPressed: onViewhijaiyah,
-                  ),
                 ],
               ),
             ),

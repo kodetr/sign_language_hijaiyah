@@ -139,6 +139,13 @@ class _ImageScreenState extends State<ImageScreen> {
                       ),
                     ),
 
+                  const SizedBox(height: 10),
+
+                  Text(
+                    'Tekan area gambar untuk memasukan\ngambar bahasa iyarat',
+                    textAlign: TextAlign.center,
+                  ),
+
                   const SizedBox(height: 20),
 
                   _detections.isNotEmpty
@@ -149,9 +156,7 @@ class _ImageScreenState extends State<ImageScreen> {
                           cacheWidth: 200,
                         )
                       : Container(),
-                  Text('Tekan area gambar untuk memasukan\ngambar bahasa iyarat', 
-                  textAlign: TextAlign.center,),
-                  
+
                   const SizedBox(height: 25),
 
                   Container(

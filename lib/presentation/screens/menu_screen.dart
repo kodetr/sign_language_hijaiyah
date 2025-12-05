@@ -3,6 +3,7 @@ import 'package:sign_language_hijaiyah/presentation/widgets/my_horizontal_list.d
 import 'package:sign_language_hijaiyah/presentation/widgets/my_vertical_list.dart';
 import 'package:sign_language_hijaiyah/routes/app_pages.dart';
 import 'package:sign_language_hijaiyah/shared/theme.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class MenuPage extends StatefulWidget {
   const MenuPage({super.key});
@@ -12,6 +13,15 @@ class MenuPage extends StatefulWidget {
 }
 
 class _MenuPageState extends State<MenuPage> {
+
+  final Uri _flutterUrl = Uri.parse("https://drive.google.com/file/d/1QYSlPHbcmtIFVdRsJBpIRJqtGQBtlv5R/view");
+
+  Future<void> _launchURL() async {
+    if (!await launchUrl(_flutterUrl, mode: LaunchMode.externalApplication)) {
+      throw Exception('Tidak dapat membuka link');
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -73,18 +83,18 @@ class _MenuPageState extends State<MenuPage> {
               shrinkWrap: true,
               children: [
                 MyVerticalList(
-                  courseImage: 'assets/camera.png',
+                  courseImage: 'assets/image.png',
                   courseTitle: 'Deteksi Camera',
-                  subTitle: 'Menggunakan tangkapan camera',
+                  subTitle: 'Deteksi Menggunakan Image',
                   onPress: () {
                     Navigator.pushNamed(context, Routes.IMAGE);
                   },
                 ),
 
                 MyVerticalList(
-                  courseImage: 'assets/vidio.png',
-                  courseTitle: 'Deteksi Vidio',
-                  subTitle: 'Real-time menggunakan vidio',
+                  courseImage: 'assets/camera.png',
+                  courseTitle: 'Deteksi Camera',
+                  subTitle: 'Real-time tangkapan camera',
                   onPress: () {
                     Navigator.pushNamed(context, Routes.CAMERA);
                   },
@@ -95,7 +105,7 @@ class _MenuPageState extends State<MenuPage> {
                   courseTitle: 'Matrix Evaluasi',
                   subTitle: 'Matrix evaluasi deteksi hijaiyah',
                   onPress: () {
-                    Navigator.pushNamed(context, Routes.EVALUASI);
+                    _launchURL();
                   },
                 ),
 
