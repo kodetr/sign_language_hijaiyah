@@ -13,8 +13,9 @@ class MenuPage extends StatefulWidget {
 }
 
 class _MenuPageState extends State<MenuPage> {
-
-  final Uri _flutterUrl = Uri.parse("https://drive.google.com/file/d/1QYSlPHbcmtIFVdRsJBpIRJqtGQBtlv5R/view");
+  final Uri _flutterUrl = Uri.parse(
+    "https://drive.google.com/file/d/1QYSlPHbcmtIFVdRsJBpIRJqtGQBtlv5R/view",
+  );
 
   Future<void> _launchURL() async {
     if (!await launchUrl(_flutterUrl, mode: LaunchMode.externalApplication)) {
@@ -84,7 +85,7 @@ class _MenuPageState extends State<MenuPage> {
               children: [
                 MyVerticalList(
                   courseImage: 'assets/image.png',
-                  courseTitle: 'Deteksi Camera',
+                  courseTitle: 'Deteksi Image',
                   subTitle: 'Deteksi Menggunakan Image',
                   onPress: () {
                     Navigator.pushNamed(context, Routes.IMAGE);
@@ -108,7 +109,7 @@ class _MenuPageState extends State<MenuPage> {
                     _launchURL();
                   },
                 ),
-
+                SizedBox(height: 50),
               ],
             ),
           ],
