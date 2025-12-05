@@ -34,6 +34,11 @@ android {
         versionName = flutter.versionName
     }
 
+    packaging {
+        jniLibs {
+            excludes += setOf("**/libc++_shared.so")
+        }
+    }
     buildTypes {
         release {
             // TODO: Add your own signing config for the release build.

@@ -1,5 +1,6 @@
 import 'package:get/route_manager.dart';
 import 'package:sign_language_hijaiyah/presentation/screens/camera_screen.dart';
+import 'package:sign_language_hijaiyah/presentation/screens/evaluasi_screen.dart';
 import 'package:sign_language_hijaiyah/presentation/screens/menu_screen.dart';
 import 'package:sign_language_hijaiyah/presentation/screens/image_screen.dart';
 import 'package:sign_language_hijaiyah/presentation/screens/splesh_screen.dart';
@@ -27,6 +28,10 @@ class AppPages {
     GetPage(
       name: _Paths.IMAGE,
       page: () => const ImageScreen(),
+    ),
+    GetPage(
+      name: _Paths.EVALUASI,
+      page: () => const EvaluasiScreen(),
     ),
   ];
 }

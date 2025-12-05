@@ -95,7 +95,7 @@ class _MenuPageState extends State<MenuPage> {
                   courseTitle: 'Matrix Evaluasi',
                   subTitle: 'Matrix evaluasi deteksi hijaiyah',
                   onPress: () {
-                    // Navigator.pushNamed(context, Routes.CAMERA);
+                    Navigator.pushNamed(context, Routes.EVALUASI);
                   },
                 ),
 

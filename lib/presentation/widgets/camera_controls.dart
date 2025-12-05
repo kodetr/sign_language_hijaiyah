@@ -45,6 +45,7 @@ class CameraControls extends StatelessWidget {
                     content: Icons.flip_camera_ios,
                     onPressed: onCameraFlipped,
                   ),
+                   SizedBox(height: isLandscape ? 8 : 12),
                   if (!isFrontCamera)
                     ControlButton(
                       content: '${currentZoomLevel.toStringAsFixed(1)}x',

@@ -3,7 +3,6 @@ import 'package:solid_bottom_sheet/solid_bottom_sheet.dart';
 import '../controllers/camera_inference_controller.dart';
 import '../widgets/camera_inference_content.dart';
 import '../widgets/camera_inference_overlay.dart';
-import '../widgets/camera_logo_overlay.dart';
 import '../widgets/camera_controls.dart';
 import '../widgets/threshold_slider.dart';
 
@@ -62,6 +61,13 @@ class _CameraScreenState extends State<CameraScreen> {
         MediaQuery.of(context).orientation == Orientation.landscape;
 
     return Scaffold(
+      appBar: AppBar(
+        title: const Text('Camera Deteksi'),
+        leading: IconButton(
+          icon: const Icon(Icons.arrow_back),
+          onPressed: () => Navigator.of(context).pop(),
+        ),
+      ),
       bottomSheet: SolidBottomSheet(
         headerBar: Container(
           color: const Color(0xFF1976D2),
@@ -89,7 +95,6 @@ class _CameraScreenState extends State<CameraScreen> {
           child: Center(
             child: Image.asset(
               getHijaiyahImage(detectedLabel ?? "default"),
-              // getHijaiyahImage("Ain"),
               cacheWidth: 350,
             ),
           ),
@@ -106,10 +111,6 @@ class _CameraScreenState extends State<CameraScreen> {
                 controller: _controller,
                 isLandscape: isLandscape,
               ),
-              // CameraLogoOverlay(
-              //   controller: _controller,
-              //   isLandscape: isLandscape,
-              // ),
               CameraControls(
                 currentZoomLevel: _controller.currentZoomLevel,
                 isFrontCamera: _controller.isFrontCamera,

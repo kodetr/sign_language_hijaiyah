@@ -6,6 +6,7 @@ abstract class Routes {
   static const MENU = _Paths.MENU;
   static const CAMERA = _Paths.CAMERA;
   static const IMAGE = _Paths.IMAGE;
+  static const EVALUASI = _Paths.EVALUASI;
 }
 
 abstract class _Paths {
@@ -14,4 +15,5 @@ abstract class _Paths {
   static const MENU = '/menu';
   static const CAMERA = '/camera';
   static const IMAGE = '/image';
+  static const EVALUASI = '/evaluasi';
 }

@@ -2,6 +2,7 @@ import 'dart:io';
 import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:sign_language_hijaiyah/shared/theme.dart';
 import 'package:ultralytics_yolo/yolo.dart';
 import 'package:ultralytics_yolo/utils/map_converter.dart';
 import 'package:ultralytics_yolo/utils/error_handler.dart';
@@ -71,6 +72,10 @@ class _ImageScreenState extends State<ImageScreen> {
     }
   }
 
+  String getHijaiyahImage(String label) {
+    return "assets/hijaiyah/$label.png";
+  }
+
   void _showSnackBar(String msg) => mounted
       ? ScaffoldMessenger.of(context).showSnackBar(SnackBar(content: Text(msg)))
       : null;
@@ -78,6 +83,7 @@ class _ImageScreenState extends State<ImageScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      backgroundColor: whiteColor,
       appBar: AppBar(
         title: const Text('Image Deteksi'),
         leading: IconButton(
@@ -87,7 +93,6 @@ class _ImageScreenState extends State<ImageScreen> {
       ),
       body: Column(
         children: [
-    
           const SizedBox(height: 10),
           if (!_isModelReady)
             Padding(
@@ -110,10 +115,16 @@ class _ImageScreenState extends State<ImageScreen> {
               child: Column(
                 children: [
                   if (_annotatedImage != null || _imageBytes != null)
-                    SizedBox(
-                      height: 300,
-                      width: double.infinity,
-                      child: Image.memory(_annotatedImage ?? _imageBytes!),
+                    GestureDetector(
+                      onTap: () {
+                        _pickAndPredict();
+                      },
+                      child: Container(
+                        color: Color(0xFF2196F3),
+                        height: 300,
+                        width: double.infinity,
+                        child: Image.memory(_annotatedImage ?? _imageBytes!),
+                      ),
                     ),
 
                   if (_annotatedImage == null || _imageBytes == null)
@@ -128,9 +139,36 @@ class _ImageScreenState extends State<ImageScreen> {
                       ),
                     ),
 
-                  const SizedBox(height: 10),
-                  const Text('Deteksi:'),
-                  Text(_detections.toString()),
+                  const SizedBox(height: 20),
+
+                  _detections.isNotEmpty
+                      ? Image.asset(
+                          getHijaiyahImage(
+                            _detections.first['class'].toString(),
+                          ),
+                          cacheWidth: 200,
+                        )
+                      : Container(),
+                  Text('Tekan area gambar untuk memasukan\ngambar bahasa iyarat', 
+                  textAlign: TextAlign.center,),
+                  
+                  const SizedBox(height: 25),
+
+                  Container(
+                    alignment: Alignment.center,
+                    color: Color(0xFF1976D2),
+                    width: double.infinity,
+                    child: Text(
+                      _detections.isNotEmpty
+                          ? _detections.first['class'].toString()
+                          : '-',
+                      style: TextStyle(
+                        fontSize: 30,
+                        fontWeight: FontWeight.bold,
+                        color: whiteColor,
+                      ),
+                    ),
+                  ),
                 ],
               ),
             ),
