@@ -40,6 +40,10 @@ class CameraInferenceController extends ChangeNotifier {
   bool _isDisposed = false;
   Future<void>? _loadingFuture;
 
+  // Get result yolo
+  List<YOLOResult> _results = [];
+  List<YOLOResult> get results => _results;
+
   // Getters
   int get detectionCount => _detectionCount;
   double get currentFps => _currentFps;
@@ -86,6 +90,8 @@ class CameraInferenceController extends ChangeNotifier {
   void onDetectionResults(List<YOLOResult> results) {
     if (_isDisposed) return;
 
+    _results = results;
+
     _frameCount++;
     final now = DateTime.now();
     final elapsed = now.difference(_lastFpsUpdate).inMilliseconds;
@@ -98,8 +104,9 @@ class CameraInferenceController extends ChangeNotifier {
 
     if (_detectionCount != results.length) {
       _detectionCount = results.length;
-      notifyListeners();
+      // notifyListeners();
     }
+    notifyListeners();
   }
 
   /// Handle performance metrics

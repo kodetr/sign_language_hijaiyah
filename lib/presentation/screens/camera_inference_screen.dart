@@ -38,7 +38,20 @@ class _CameraInferenceScreenState extends State<CameraInferenceScreen> {
       }
     });
 
-    // hasil disini, detectedLabel belum panggil
+    // get result yolo 
+    _controller.addListener(() {
+      final results = _controller.results;
+
+      if (results.isNotEmpty) {
+        final newLabel = results.first.className;
+
+        if (newLabel != detectedLabel) {
+          setState(() {
+            detectedLabel = newLabel;
+          });
+        }
+      }
+    });
   }
 
   String getHijaiyahImage(String label) {
@@ -84,8 +97,8 @@ class _CameraInferenceScreenState extends State<CameraInferenceScreen> {
           height: 30,
           child: Center(
             child: Image.asset(
-              // getHijaiyahImage(detectedLabel ?? "default"),
-              getHijaiyahImage("Ain"),
+              getHijaiyahImage(detectedLabel ?? "default"),
+              // getHijaiyahImage("Ain"),
               cacheWidth: 350,
             ),
           ),
@@ -94,6 +107,7 @@ class _CameraInferenceScreenState extends State<CameraInferenceScreen> {
       body: ListenableBuilder(
         listenable: _controller,
         builder: (context, child) {
+
           return Stack(
             children: [
               CameraInferenceContent(controller: _controller),
